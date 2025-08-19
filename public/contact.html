@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Product Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        /* Nội dung chính */
+        .contact-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-header h1 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+
+        .contact-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+
+        .contact-info h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .contact-icon {
+            font-size: 2em;
+            margin-right: 20px;
+            color: #ff6b35;
+        }
+
+        .contact-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .contact-details p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .contact-details a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+
+        .social-links h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            transition: transform 0.3s;
+        }
+
+        .social-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 2em;
+            margin-right: 20px;
+            color: #ff6b35;
+        }
+
+        .social-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .social-details p {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .social-btn {
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .social-btn:hover {
+            background: #e55a2b;
+        }
+
+        .qr-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .qr-section h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .qr-item {
+            text-align: center;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            margin: 0 auto 15px;
+            color: #ff6b35;
+        }
+
+        .qr-label {
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .qr-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header chính -->
+    <header class="main-header">
+        <!-- Thanh điều hướng trên -->
+        <nav class="top-nav">
+            <div class="top-nav-content">
+                <div class="top-nav-left">
+                    <a href="index.html">🏠 Trang chủ</a>
+                    <a href="#">🛍️ Sản phẩm</a>
+                    <a href="contact.html">📞 Liên hệ</a>
+                </div>
+                <div class="top-nav-right">
+                    <a href="login.html">🔐 Đăng nhập</a>
+                    <a href="register.html">📝 Đăng ký</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Thanh điều hướng chính -->
+        <nav class="main-nav">
+            <div class="main-nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🏪</span>
+                </div>
+
+                <div class="nav-actions">
+                    <a href="index.html" class="nav-action">
+                        <div class="nav-action-icon">🏠</div>
+                        <div class="nav-action-text">Trang chủ</div>
+                    </a>
+                    <a href="contact.html" class="nav-action">
+                        <div class="nav-action-icon">📞</div>
+                        <div class="nav-action-text">Liên hệ</div>
+                    </a>
+                    <a href="terms.html" class="nav-action">
+                        <div class="nav-action-icon">📋</div>
+                        <div class="nav-action-text">Điều khoản</div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="contact-container">
+        <div class="contact-header">
+            <h1>📞 LIÊN HỆ VỚI CHÚNG TÔI</h1>
+            <p>Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp mọi thắc mắc của bạn</p>
+        </div>
+
+        <div class="contact-content">
+            <!-- Thông tin liên hệ -->
+            <div class="contact-info">
+                <h2>📋 THÔNG TIN LIÊN HỆ</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🏢</div>
+                    <div class="contact-details">
+                        <h3>Công ty</h3>
+                        <p><strong>PRODUCT MANAGEMENT</strong></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h3>Địa chỉ</h3>
+                        <p>Cơ sở 1: 123 Đường ABC, Quận 1, TP.HCM</p>
+                        <p>Cơ sở 2: 456 Đường XYZ, Quận 2, TP.HCM</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Điện thoại</h3>
+                        <p><a href="tel:1900-xxxx">1900-xxxx</a></p>
+                        <p><a href="tel:0123-456-789">0123-456-789</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p><a href="mailto:info@productmanagement.com">info@productmanagement.com</a></p>
+                        <p><a href="mailto:support@productmanagement.com">support@productmanagement.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div class="contact-details">
+                        <h3>Giờ làm việc</h3>
+                        <p>Thứ 2 - Thứ 6: 8:00 - 18:00</p>
+                        <p>Thứ 7: 8:00 - 12:00</p>
+                        <p>Chủ nhật: Nghỉ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mạng xã hội -->
+            <div class="social-links">
+                <h2>🌐 KẾT NỐI MẠNG XÃ HỘI</h2>
+                
+                <div class="social-item">
+                    <div class="social-icon">📘</div>
+                    <div class="social-details">
+                        <h3>Facebook</h3>
+                        <p>Kết nối với chúng tôi trên Facebook để nhận thông tin mới nhất</p>
+                        <a href="#" class="social-btn">Kết nối Facebook</a>
+                    </div>
+                </div>
+
+                <div class="social-item">
+                    <div class="social-icon">💬</div>
+                    <div class="social-details">
+                        <h3>Zalo</h3>
+                        <p>Chat trực tiếp với chúng tôi qua Zalo</p>
+                        <a href="#" class="social-btn">Kết nối Zalo</a>
+                    </div>
+                </div>
+
+                <div class="social-item">
+                    <div class="social-icon">📷</div>
+                    <div class="social-details">
+                        <h3>Instagram</h3>
+                        <p>Theo dõi chúng tôi trên Instagram</p>
+                        <a href="#" class="social-btn">Theo dõi Instagram</a>
+                    </div>
+                </div>
+
+                <div class="social-item">
+                    <div class="social-icon">🎥</div>
+                    <div class="social-details">
+                        <h3>YouTube</h3>
+                        <p>Xem video và hướng dẫn sử dụng sản phẩm</p>
+                        <a href="#" class="social-btn">Kênh YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="qr-section">
+            <h2>📱 QUÉT MÃ QR ĐỂ KẾT NỐI</h2>
+            <div class="qr-container">
+                <div class="qr-item">
+                    <div class="qr-code">📘</div>
+                    <div class="qr-label">Facebook</div>
+                </div>
+                <div class="qr-item">
+                    <div class="qr-code">💬</div>
+                    <div class="qr-label">Zalo</div>
+                </div>
+                <div class="qr-item">
+                    <div class="qr-code">📷</div>
+                    <div class="qr-label">Instagram</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏢 THÔNG TIN CÔNG TY</h3>
+                <p><strong>PRODUCT MANAGEMENT</strong></p>
+                <p>📍 Cơ sở 1: 123 Đường ABC, Quận 1, TP.HCM</p>
+                <p>📍 Cơ sở 2: 456 Đường XYZ, Quận 2, TP.HCM</p>
+                <p>📞 Điện thoại: 1900-xxxx</p>
+                <p>📧 Email: info@productmanagement.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📋 CHÍNH SÁCH</h3>
+                <ul>
+                    <li><a href="terms.html">Điều khoản dịch vụ</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách thanh toán</a></li>
+                    <li><a href="#">Chính sách giao hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>🌐 KẾT NỐI</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>🎁 NHẬN ƯU ĐÃI</h3>
+                <p>Đăng ký nhận thông tin khuyến mãi và ưu đãi đặc biệt</p>
+                <form style="margin-top: 15px;">
+                    <input type="email" placeholder="Nhập email của bạn" required style="padding: 10px; border: none; border-radius: 5px; width: 100%; margin-bottom: 10px;">
+                    <button type="submit" style="background: #ff6b35; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%;">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 PRODUCT MANAGEMENT. Tất cả quyền được bảo lưu. | <a href="terms.html" style="color: #ff6b35;">Điều khoản dịch vụ</a></p>
+        </div>
+    </footer>
+
+    <script src="js/contact.js"></script>
+</body>
+</html>

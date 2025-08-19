@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Bóng Đá - Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header will be inserted by common.js -->
+    
+    <main>
+        <!-- Banner Section -->
+        <section class="banner-section">
+            <div class="banner-slider">
+                <div class="banner-container" id="bannerContainer">
+                    <div class="banner-slide">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=400&fit=crop&crop=center" alt="Áo thể thao">
+                        <div class="banner-content">
+                            <h2>Áo Thể Thao Cao Cấp</h2>
+                            <p>Chất liệu thoáng mát, thiết kế hiện đại</p>
+                            <button>Mua Ngay</button>
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=1200&h=400&fit=crop&crop=center" alt="Quần thể thao">
+                        <div class="banner-content">
+                            <h2>Quần Thể Thao Năng Động</h2>
+                            <p>Co giãn tốt, thoải mái khi vận động</p>
+                            <button>Khám Phá</button>
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=400&fit=crop&crop=center" alt="Bộ thể thao">
+                        <div class="banner-content">
+                            <h2>Bộ Thể Thao Đồng Bộ</h2>
+                            <p>Phong cách thể thao, năng động</p>
+                            <button>Xem Thêm</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="banner-btn banner-prev" id="bannerPrev">‹</button>
+                <button class="banner-btn banner-next" id="bannerNext">›</button>
+                
+                <div class="banner-nav">
+                    <div class="banner-dot active" data-slide="0"></div>
+                    <div class="banner-dot" data-slide="1"></div>
+                    <div class="banner-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Sections -->
+        <section class="product-section" id="promotionalProducts">
+            <h2>Sản Phẩm Khuyến Mãi</h2>
+            <div class="product-slider" id="promotionalGrid"></div>
+        </section>
+
+        <section class="product-section" id="goalkeeperGloves">
+            <h2>Găng Tay Thủ Môn</h2>
+            <div class="product-slider" id="goalkeeperGrid"></div>
+        </section>
+
+        <section class="product-section" id="footballApparel">
+            <h2>Quần Áo Bóng Đá</h2>
+            <div class="product-slider" id="apparelGrid"></div>
+        </section>
+
+        <section class="product-section" id="footballShoes">
+            <h2>Giày Đá Bóng</h2>
+            <div class="product-slider" id="shoesGrid"></div>
+        </section>
+
+        <section class="product-section" id="footballAccessories">
+            <h2>Phụ Kiện Bóng Đá</h2>
+            <div class="product-slider" id="accessoriesGrid"></div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="blog-section">
+            <h2>Tin Tức & Blog</h2>
+            <div class="blog-slider">
+                <div class="blog-container">
+                    <div class="blog-post">
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=200&fit=crop&crop=center" alt="Blog 1">
+                            </div>
+                            <div class="blog-content">
+                                <h3>Lịch sử bóng đá Việt Nam</h3>
+                                <p>Khám phá hành trình phát triển bóng đá Việt Nam từ những ngày đầu...</p>
+                                <div class="blog-meta">
+                                    <span>📅 18/08/2024</span>
+                                    <span>👁️ 1.2k lượt xem</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=200&fit=crop&crop=center" alt="Blog 2">
+                            </div>
+                            <div class="blog-content">
+                                <h3>Kỹ thuật đá bóng cơ bản</h3>
+                                <p>Hướng dẫn các kỹ thuật đá bóng cơ bản cho người mới bắt đầu...</p>
+                                <div class="blog-meta">
+                                    <span>📅 17/08/2024</span>
+                                    <span>👁️ 856 lượt xem</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=200&fit=crop&crop=center" alt="Blog 3">
+                            </div>
+                            <div class="blog-content">
+                                <h3>Chọn giày đá bóng phù hợp</h3>
+                                <p>Bí quyết chọn giày đá bóng phù hợp với sân cỏ và phong cách chơi...</p>
+                                <div class="blog-meta">
+                                    <span>📅 16/08/2024</span>
+                                    <span>👁️ 1.5k lượt xem</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=200&fit=crop&crop=center" alt="Blog 4">
+                            </div>
+                            <div class="blog-content">
+                                <h3>Dinh dưỡng cho cầu thủ</h3>
+                                <p>Chế độ dinh dưỡng khoa học giúp cầu thủ duy trì phong độ tốt nhất...</p>
+                                <div class="blog-meta">
+                                    <span>📅 15/08/2024</span>
+                                    <span>👁️ 2.1k lượt xem</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-nav">
+                    <button class="blog-btn" id="blogPrev">‹ Trước</button>
+                    <button class="blog-btn" id="blogNext">Sau ›</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="newsletter-content">
+                <h3>📧 Đăng ký nhận tin</h3>
+                <p>Nhận thông tin về sản phẩm mới và khuyến mãi đặc biệt</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Nhập email của bạn" required>
+                    <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+                            </section>
+                </main>
+
+                <!-- Add Product Modal -->
+                <div id="addProductModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>➕ Thêm Sản Phẩm Mới</h3>
+                            <button class="close-btn" onclick="closeAddProductModal()">&times;</button>
+                        </div>
+                        <form id="addProductForm">
+                            <div class="form-group">
+                                <label for="productName">Tên sản phẩm:</label>
+                                <input type="text" id="productName" name="productName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productCategory">Danh mục:</label>
+                                <select id="productCategory" name="productCategory" required>
+                                    <option value="khuyến mãi">Sản phẩm khuyến mãi</option>
+                                    <option value="găng tay">Găng tay thủ môn</option>
+                                    <option value="quần áo">Quần áo bóng đá</option>
+                                    <option value="giày">Giày bóng đá</option>
+                                    <option value="phụ kiện">Phụ kiện đá bóng</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="originalPrice">Giá gốc (VNĐ):</label>
+                                <input type="number" id="originalPrice" name="originalPrice" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="discountPercent">% Giảm giá:</label>
+                                <input type="number" id="discountPercent" name="discountPercent" min="0" max="100" value="0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="currentPrice">Giá hiện tại (VNĐ):</label>
+                                <input type="number" id="currentPrice" name="currentPrice" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productPromo">Khuyến mãi:</label>
+                                <textarea id="productPromo" name="productPromo" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productImage">Hình ảnh sản phẩm:</label>
+                                <div class="image-upload-container">
+                                    <input type="file" id="productImage" name="productImage" accept="image/*" required>
+                                    <div id="uploadPreview" class="upload-preview">
+                                        <div class="upload-placeholder">
+                                            <span>📷 Chọn ảnh để upload</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" onclick="closeAddProductModal()">Hủy</button>
+                                <button type="submit">Thêm Sản Phẩm</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm Sản Phẩm Mới</h3>
+                <button class="modal-close" onclick="closeAddProductModal()">&times;</button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName" class="form-label">Tên sản phẩm</label>
+                    <input type="text" id="productName" name="productName" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory" class="form-label">Danh mục</label>
+                    <select id="productCategory" name="productCategory" class="form-select" required>
+                        <option value="">Chọn danh mục</option>
+                        <option value="khuyến mãi">Khuyến mãi</option>
+                        <option value="găng tay">Găng tay</option>
+                        <option value="quần áo">Quần áo</option>
+                        <option value="giày">Giày</option>
+                        <option value="phụ kiện">Phụ kiện</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="originalPrice" class="form-label">Giá gốc (VNĐ)</label>
+                        <input type="number" id="originalPrice" name="originalPrice" class="form-input" required min="0" step="100000">
+                    </div>
+                    <div class="form-group">
+                        <label for="discountPercent" class="form-label">% Giảm giá</label>
+                        <input type="number" id="discountPercent" name="discountPercent" class="form-input" min="0" max="100" value="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentPrice" class="form-label">Giá hiện tại (VNĐ)</label>
+                    <input type="number" id="currentPrice" name="currentPrice" class="form-input" readonly>
+                    <small class="form-help">Giá sẽ được tính tự động dựa trên % giảm giá</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription" class="form-label">Mô tả</label>
+                    <input type="text" id="productDescription" name="productDescription" class="form-input" placeholder="Mô tả ngắn về sản phẩm">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage" class="form-label">Hình ảnh sản phẩm</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="productImage" name="productImage" class="form-input" accept="image/*" required>
+                        <div class="upload-preview" id="uploadPreview">
+                            <div class="upload-placeholder">
+                                <span>📷 Chọn ảnh để upload</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddProductModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Thêm sản phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm Sản Phẩm Mới</h3>
+                <button class="modal-close" onclick="closeAddProductModal()">&times;</button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName" class="form-label">Tên sản phẩm</label>
+                    <input type="text" id="productName" name="productName" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory" class="form-label">Danh mục</label>
+                    <select id="productCategory" name="productCategory" class="form-select" required>
+                        <option value="khuyến mãi">Khuyến mãi</option>
+                        <option value="găng tay">Găng tay</option>
+                        <option value="quần áo">Quần áo</option>
+                        <option value="giày">Giày</option>
+                        <option value="phụ kiện">Phụ kiện</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="originalPrice" class="form-label">Giá gốc (VNĐ)</label>
+                        <input type="number" id="originalPrice" name="originalPrice" class="form-input" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="discountPercent" class="form-label">% Giảm giá</label>
+                        <input type="number" id="discountPercent" name="discountPercent" class="form-input" min="0" max="100" value="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentPrice" class="form-label">Giá hiện tại (VNĐ)</label>
+                    <input type="number" id="currentPrice" name="currentPrice" class="form-input" readonly>
+                    <small class="form-help">Giá sẽ được tính tự động dựa trên % giảm giá</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription" class="form-label">Mô tả</label>
+                    <input type="text" id="productDescription" name="productDescription" class="form-input" placeholder="Ví dụ: Miễn phí vận chuyển">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage" class="form-label">Hình ảnh sản phẩm</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="productImage" name="productImage" class="form-input" accept="image/*" required>
+                        <div class="upload-preview" id="uploadPreview">
+                            <div class="upload-placeholder">
+                                <span>📷 Chọn ảnh để upload</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddProductModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Thêm Sản Phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Sửa Sản Phẩm</h3>
+                <button class="modal-close" onclick="closeEditProductModal()">&times;</button>
+            </div>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId" name="editProductId">
+                
+                <div class="form-group">
+                    <label for="editProductName" class="form-label">Tên sản phẩm</label>
+                    <input type="text" id="editProductName" name="editProductName" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProductCategory" class="form-label">Danh mục</label>
+                    <select id="editProductCategory" name="editProductCategory" class="form-select" required>
+                        <option value="khuyến mãi">Khuyến mãi</option>
+                        <option value="găng tay">Găng tay</option>
+                        <option value="quần áo">Quần áo</option>
+                        <option value="giày">Giày</option>
+                        <option value="phụ kiện">Phụ kiện</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editOriginalPrice" class="form-label">Giá gốc (VNĐ)</label>
+                        <input type="number" id="editOriginalPrice" name="editOriginalPrice" class="form-input" required min="0" step="100000">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDiscountPercent" class="form-label">% Giảm giá</label>
+                        <input type="number" id="editDiscountPercent" name="editDiscountPercent" class="form-input" min="0" max="100" value="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editCurrentPrice" class="form-label">Giá hiện tại (VNĐ)</label>
+                    <input type="number" id="editCurrentPrice" name="editCurrentPrice" class="form-input" readonly>
+                    <small class="form-help">Giá sẽ được tính tự động dựa trên % giảm giá</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProductImage" class="form-label">Hình ảnh sản phẩm</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="editProductImage" name="editProductImage" class="form-input" accept="image/*">
+                        <div class="upload-preview" id="editUploadPreview">
+                            <div class="upload-placeholder">
+                                <span>📷 Chọn ảnh mới (để trống nếu không thay đổi)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editProductDescription" class="form-label">Mô tả</label>
+                    <input type="text" id="editProductDescription" name="editProductDescription" class="form-input" placeholder="Mô tả ngắn về sản phẩm">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditProductModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Về chúng tôi</h3>
+                <p>Shop Bóng Đá - Nơi cung cấp các sản phẩm bóng đá chất lượng cao với giá cả hợp lý.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liên kết nhanh</h3>
+                <a href="#home">Trang chủ</a><br>
+                <a href="#products">Sản phẩm</a><br>
+                <a href="#about">Giới thiệu</a><br>
+                <a href="#contact">Liên hệ</a>
+            </div>
+            <div class="footer-section">
+                <h3>Liên hệ</h3>
+                <p>📞 0123 456 789</p>
+                <p>📧 info@shopbongda.com</p>
+                <p>🏪 123 Đường ABC, Quận XYZ, TP.HCM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Theo dõi chúng tôi</h3>
+                <p>Facebook: Shop Bóng Đá</p>
+                <p>Instagram: @shopbongda</p>
+                <p>YouTube: Shop Bóng Đá Channel</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shop Bóng Đá. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+    
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

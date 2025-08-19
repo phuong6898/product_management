@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Sản phẩm - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .admin-title {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .admin-subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .admin-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .nav-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            background: #e55a2b;
+        }
+        
+        .nav-btn.active {
+            background: #e55a2b;
+        }
+        
+        .products-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #333;
+            margin: 0;
+        }
+        
+        .add-product-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        .add-product-btn:hover {
+            background: #218838;
+        }
+        
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .products-table th,
+        .products-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .products-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .products-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .product-image-small {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .category-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .category-promo {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .category-goalkeeper {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .category-clothing {
+            background: #28a745;
+            color: white;
+        }
+        
+        .category-shoes {
+            background: #6f42c1;
+            color: white;
+        }
+        
+        .category-accessories {
+            background: #fd7e14;
+            color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-edit {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        
+        .btn-edit:hover {
+            background: #138496;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        
+        .btn-delete:hover {
+            background: #c82333;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5em;
+            color: #333;
+            margin: 0;
+        }
+        
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+        
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+        
+        .btn-save {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        .btn-save:hover {
+            background: #218838;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header chính -->
+    <header class="main-header">
+        <!-- Thanh điều hướng trên -->
+        <nav class="top-nav">
+            <div class="top-nav-content">
+                <div class="top-nav-left">
+                    <a href="index.html">🏠 Trang chủ</a>
+                    <a href="admin.html">👥 Quản lý Users</a>
+                    <a href="admin-products.html">🛍️ Quản lý Sản phẩm</a>
+                </div>
+                <div class="top-nav-right">
+                    <span class="user-greeting" id="adminGreeting">Xin chào, Admin</span>
+                    <a href="#" class="logout-link" onclick="logout()">🚪 Đăng xuất</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Thanh điều hướng chính -->
+        <nav class="main-nav">
+            <div class="main-nav-content">
+                <div class="logo">
+                    <span class="logo-icon">⚽</span>
+                    <span>YOUSSPORT - QUẢN LÝ SẢN PHẨM</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Content -->
+    <main class="admin-container">
+        <div class="admin-header">
+            <h1 class="admin-title">🛍️ QUẢN LÝ SẢN PHẨM</h1>
+            <p class="admin-subtitle">Thêm, sửa, xóa sản phẩm trong hệ thống</p>
+        </div>
+
+        <!-- Admin Navigation -->
+        <div class="admin-nav">
+            <a href="admin.html" class="nav-btn">👥 Quản lý Users</a>
+            <a href="admin-products.html" class="nav-btn active">🛍️ Quản lý Sản phẩm</a>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalProducts">-</div>
+                <div class="stat-label">Tổng sản phẩm</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalCategories">-</div>
+                <div class="stat-label">Danh mục</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalPromo">-</div>
+                <div class="stat-label">Sản phẩm khuyến mãi</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalActive">-</div>
+                <div class="stat-label">Sản phẩm hoạt động</div>
+            </div>
+        </div>
+
+        <!-- Products Management Section -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2 class="section-title">📦 Danh sách sản phẩm</h2>
+                <button class="add-product-btn" onclick="showAddProductModal()">➕ Thêm sản phẩm mới</button>
+            </div>
+            
+            <div id="messageContainer"></div>
+            
+            <div id="productsTableContainer">
+                <div class="loading">Đang tải danh sách sản phẩm...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">➕ Thêm sản phẩm mới</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label class="form-label">Tên sản phẩm:</label>
+                    <input type="text" id="productName" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Danh mục:</label>
+                    <select id="productCategory" class="form-select" required>
+                        <option value="">Chọn danh mục</option>
+                        <option value="promo">Sản phẩm khuyến mãi</option>
+                        <option value="goalkeeper">Găng tay thủ môn</option>
+                        <option value="clothing">Quần áo bóng đá</option>
+                        <option value="shoes">Giày bóng đá</option>
+                        <option value="accessories">Phụ kiện đá bóng</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Giá hiện tại (VNĐ):</label>
+                    <input type="number" id="currentPrice" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Giá gốc (VNĐ):</label>
+                    <input type="number" id="originalPrice" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phần trăm giảm giá:</label>
+                    <input type="text" id="discount" class="form-input" placeholder="VD: -5%" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Khuyến mãi:</label>
+                    <textarea id="promo" class="form-textarea" placeholder="Mô tả khuyến mãi..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">URL ảnh sản phẩm:</label>
+                    <input type="url" id="productImage" class="form-input" required>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Hủy</button>
+                    <button type="submit" class="btn-save">Lưu sản phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin-products.js"></script>
+</body>
+</html>

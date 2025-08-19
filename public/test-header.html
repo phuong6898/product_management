@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Header</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        .test-info { background: #f0f0f0; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .test-button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .test-button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h2>Test Header Functionality</h2>
+        <p>Trang này để test xem header có hoạt động không</p>
+        <button class="test-button" onclick="testHeader()">Test Header</button>
+        <button class="test-button" onclick="testLinks()">Test Links</button>
+        <button class="test-button" onclick="location.href='index.html'">Về Trang Chủ</button>
+    </div>
+    
+    <div id="testResults"></div>
+    
+    <script src="js/common.js"></script>
+    <script>
+        function testHeader() {
+            const results = document.getElementById('testResults');
+            const header = document.querySelector('header');
+            const loginLink = document.getElementById('loginLink');
+            const registerLink = document.getElementById('registerLink');
+            
+            let html = '<h3>Test Results:</h3>';
+            html += '<p><strong>Header found:</strong> ' + (header ? 'Yes' : 'No') + '</p>';
+            html += '<p><strong>Login link found:</strong> ' + (loginLink ? 'Yes' : 'No') + '</p>';
+            html += '<p><strong>Register link found:</strong> ' + (registerLink ? 'Yes' : 'No') + '</p>';
+            
+            if (loginLink) {
+                html += '<p><strong>Login link href:</strong> ' + loginLink.href + '</p>';
+            }
+            if (registerLink) {
+                html += '<p><strong>Register link href:</strong> ' + registerLink.href + '</p>';
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        function testLinks() {
+            const results = document.getElementById('testResults');
+            const loginLink = document.getElementById('loginLink');
+            const registerLink = document.getElementById('registerLink');
+            
+            if (loginLink) {
+                loginLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    results.innerHTML += '<p>✅ Login link clicked successfully!</p>';
+                });
+            }
+            
+            if (registerLink) {
+                registerLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    results.innerHTML += '<p>✅ Register link clicked successfully!</p>';
+                });
+            }
+            
+            results.innerHTML += '<p>Event listeners added. Click the links to test.</p>';
+        }
+        
+        // Test khi trang load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded');
+            setTimeout(testHeader, 1000); // Test sau 1 giây
+        });
+    </script>
+</body>
+</html>

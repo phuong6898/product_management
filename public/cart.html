@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Product Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Layout giỏ hàng */
+        .cart-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .cart-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cart-header h1 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .cart-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Cột trái - Giỏ hàng */
+        .cart-left {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .cart-items {
+            padding: 0;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 2fr 1fr 1fr auto;
+            gap: 20px;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            border: 1px solid #e9ecef;
+        }
+
+        .cart-item-details h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .cart-item-details p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details .color-size {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: #ff6b35;
+            font-size: 1.1em;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+
+        .quantity-btn:hover {
+            background: #ff6b35;
+            color: white;
+            border-color: #ff6b35;
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px;
+            font-size: 1em;
+        }
+
+        .cart-item-total {
+            font-weight: bold;
+            color: #ff6b35;
+            font-size: 1.1em;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        /* Cột phải - Tóm tắt đơn hàng */
+        .cart-right {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .order-summary h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 12px 0;
+            font-size: 1em;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #ff6b35;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+
+        .summary-row.tax-note {
+            font-size: 0.85em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .promo-code {
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .promo-code a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .promo-code a:hover {
+            text-decoration: underline;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #333;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkout-btn:hover {
+            background: #555;
+        }
+
+        .payment-methods {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .payment-methods h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 25px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .payment-icon.mastercard {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border-color: #ff6b35;
+        }
+
+        .payment-icon.momo {
+            background: linear-gradient(45deg, #e91e63, #ff5722);
+            color: white;
+            border-color: #e91e63;
+        }
+
+        .payment-icon.visa {
+            background: linear-gradient(45deg, #2196f3, #03a9f4);
+            color: white;
+            border-color: #2196f3;
+        }
+
+        /* Gợi ý sản phẩm */
+        .suggestions {
+            margin-top: 50px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .suggestions h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .suggestion-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 1px solid #e9ecef;
+        }
+
+        .suggestion-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .suggestion-image {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin: 0 auto 15px;
+            border: 1px solid #e9ecef;
+        }
+
+        .suggestion-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .suggestion-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .suggestion-price {
+            color: #ff6b35;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Giỏ hàng trống */
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .empty-cart-icon {
+            font-size: 5em;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart h2 {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .empty-cart p {
+            color: #999;
+            margin-bottom: 35px;
+            font-size: 1.1em;
+        }
+
+        .continue-shopping {
+            background: #ff6b35;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 8px;
+            transition: background 0.3s;
+            font-size: 1.1em;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .continue-shopping:hover {
+            background: #e55a2b;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cart-right {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .cart-item-image {
+                margin: 0 auto;
+            }
+
+            .cart-item-quantity {
+                justify-content: center;
+            }
+
+            .suggestions-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header chính -->
+    <header class="main-header">
+        <!-- Thanh điều hướng trên -->
+        <nav class="top-nav">
+            <div class="top-nav-content">
+                <div class="top-nav-left">
+                    <a href="index.html">🏠 Trang chủ</a>
+                    <a href="#">🛍️ Sản phẩm</a>
+                    <a href="contact.html">📞 Liên hệ</a>
+                </div>
+                <div class="top-nav-right">
+                    <a href="login.html">🔐 Đăng nhập</a>
+                    <a href="register.html">📝 Đăng ký</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Thanh điều hướng chính -->
+        <nav class="main-nav">
+            <div class="main-nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🏪</span>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm, danh mục...">
+                    <button type="button">🔍</button>
+                </div>
+
+                <div class="nav-actions">
+                    <a href="cart.html" class="nav-action">
+                        <div class="nav-action-icon">🛒</div>
+                        <div class="nav-action-text">Giỏ hàng</div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Nội dung giỏ hàng -->
+    <main class="cart-container">
+        <div class="cart-header">
+            <h1>🛒 GIỎ HÀNG CỦA BẠN</h1>
+            <p>Quản lý sản phẩm trong giỏ hàng và tiến hành thanh toán</p>
+        </div>
+
+        <div id="cartContent">
+            <!-- Layout 2 cột -->
+            <div class="cart-layout">
+                <!-- Cột trái - Giỏ hàng -->
+                <div class="cart-left">
+                    <div class="cart-items">
+                        <div class="cart-item">
+                            <button class="remove-btn" onclick="removeItem(0)" title="Xóa sản phẩm">×</button>
+                            <div class="cart-item-image">📱</div>
+                            <div class="cart-item-details">
+                                <h3>iPhone 15 Pro Max</h3>
+                                <p class="color-size">Màu: Titan tự nhiên | Dung lượng: 256GB</p>
+                                <p class="color-size">Kích cỡ: NS</p>
+                            </div>
+                            <div class="cart-item-price">29.990.000₫</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="changeQuantity(0, -1)">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" onchange="updateQuantity(0, this.value)">
+                                <button class="quantity-btn" onclick="changeQuantity(0, 1)">+</button>
+                            </div>
+                            <div class="cart-item-total">29.990.000₫</div>
+                        </div>
+
+                        <div class="cart-item">
+                            <button class="remove-btn" onclick="removeItem(1)" title="Xóa sản phẩm">×</button>
+                            <div class="cart-item-image">💻</div>
+                            <div class="cart-item-details">
+                                <h3>MacBook Air M2</h3>
+                                <p class="color-size">Màu: Bạc | Dung lượng: 512GB | RAM: 8GB</p>
+                                <p class="color-size">Kích cỡ: NS</p>
+                            </div>
+                            <div class="cart-item-price">24.990.000₫</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="changeQuantity(1, -1)">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" onchange="updateQuantity(1, this.value)">
+                                <button class="quantity-btn" onclick="changeQuantity(1, 1)">+</button>
+                            </div>
+                            <div class="cart-item-total">24.990.000₫</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải - Tóm tắt đơn hàng -->
+                <div class="cart-right">
+                    <div class="order-summary">
+                        <h2>TÓM TẮT ĐƠN HÀNG</h2>
+                        
+                        <div class="summary-row">
+                            <span>2 sản phẩm</span>
+                            <span>54.980.000₫</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Giao hàng</span>
+                            <span>Miễn phí</span>
+                        </div>
+                        
+                        <div class="summary-row total">
+                            <span>Tổng</span>
+                            <span>54.980.000₫</span>
+                        </div>
+                        
+                        <div class="summary-row tax-note">
+                            <span>(Đã bao gồm thuế 4.998.182₫)</span>
+                        </div>
+
+                        <div class="promo-code">
+                            <a href="#" onclick="showPromoCode()">
+                                <span>🎫</span>
+                                <span>SỬ DỤNG MÃ KHUYẾN MÃI</span>
+                            </a>
+                        </div>
+
+                        <button class="checkout-btn" onclick="checkout()">
+                            <span>THANH TOÁN</span>
+                            <span>→</span>
+                        </button>
+
+                        <div class="payment-methods">
+                            <h4>PHƯƠNG THỨC THANH TOÁN ĐƯỢC CHẤP NHẬN</h4>
+                            <div class="payment-icons">
+                                <div class="payment-icon mastercard">MC</div>
+                                <div class="payment-icon momo">MoMo</div>
+                                <div class="payment-icon visa">VISA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gợi ý sản phẩm -->
+            <div class="suggestions">
+                <h2>GỢI Ý CHO BẠN</h2>
+                <div class="suggestions-grid">
+                    <div class="suggestion-item" onclick="addToCart(3)">
+                        <div class="suggestion-image">⌚</div>
+                        <h4>Apple Watch Series 9</h4>
+                        <p>Màu: Xanh dương | 45mm</p>
+                        <div class="suggestion-price">12.990.000₫</div>
+                    </div>
+                    
+                    <div class="suggestion-item" onclick="addToCart(4)">
+                        <div class="suggestion-image">🎧</div>
+                        <h4>AirPods Pro 2</h4>
+                        <p>Chống ồn chủ động</p>
+                        <div class="suggestion-price">6.990.000₫</div>
+                    </div>
+                    
+                    <div class="suggestion-item" onclick="addToCart(5)">
+                        <div class="suggestion-image">📱</div>
+                        <h4>iPhone 15</h4>
+                        <p>Màu: Xanh | 128GB</p>
+                        <div class="suggestion-price">19.990.000₫</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Giỏ hàng trống -->
+        <div id="emptyCart" style="display: none;">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h2>Giỏ hàng của bạn đang trống</h2>
+                <p>Hãy thêm sản phẩm vào giỏ hàng để bắt đầu mua sắm</p>
+                <a href="index.html" class="continue-shopping">🛍️ Tiếp tục mua sắm</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏢 THÔNG TIN CÔNG TY</h3>
+                <p><strong>PRODUCT MANAGEMENT</strong></p>
+                <p>📍 Cơ sở 1: 123 Đường ABC, Quận 1, TP.HCM</p>
+                <p>📍 Cơ sở 2: 456 Đường XYZ, Quận 2, TP.HCM</p>
+                <p>📞 Điện thoại: 1900-xxxx</p>
+                <p>📧 Email: info@productmanagement.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📋 CHÍNH SÁCH</h3>
+                <ul>
+                    <li><a href="terms.html">Điều khoản dịch vụ</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách thanh toán</a></li>
+                    <li><a href="#">Chính sách giao hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>🌐 KẾT NỐI</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>🎁 NHẬN ƯU ĐÃI</h3>
+                <p>Đăng ký nhận thông tin khuyến mãi và ưu đãi đặc biệt</p>
+                <form style="margin-top: 15px;">
+                    <input type="email" placeholder="Nhập email của bạn" required style="padding: 10px; border: none; border-radius: 5px; width: 100%; margin-bottom: 10px;">
+                    <button type="submit" style="background: #ff6b35; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%;">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 PRODUCT MANAGEMENT. Tất cả quyền được bảo lưu. | <a href="terms.html" style="color: #ff6b35;">Điều khoản dịch vụ</a></p>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+</body>
+</html>
