@@ -1,4 +1,3 @@
-// Common header functionality for all pages
 function createCommonHeader() {
     try {
         console.log('Creating common header...');
@@ -137,6 +136,15 @@ function checkLoginStatus() {
                     Xin chào, ${user.name || user.username}
                     <a href="#" class="logout-link">🚪 Đăng xuất</a>
                 `;
+                const logoutLink = userGreeting.querySelector('.logout-link');
+                if (logoutLink) {
+                    logoutLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (typeof logout === 'function') {
+                            logout();
+                        }
+                    });
+                }
             }
             if (loginLink) loginLink.style.display = 'none';
             if (registerLink) registerLink.style.display = 'none';

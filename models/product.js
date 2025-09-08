@@ -82,6 +82,17 @@ const productSchema = new mongoose.Schema({
 // Middleware để cập nhật updatedAt
 productSchema.pre('save', function(next) {
     this.updatedAt = Date.now();
+    
+    // Tự động tính toán currentPrice khi originalPrice hoặc discountPercent thay đổi
+    if (this.originalPrice !== undefined && this.discountPercent !== undefined) {
+        this.currentPrice = Math.round(this.originalPrice - (this.originalPrice * this.discountPercent / 100));
+    }
+    
+    // Cập nhật trường discount string nếu discountPercent thay đổi
+    if (this.discountPercent !== undefined) {
+        this.discount = `${this.discountPercent}%`;
+    }
+    
     next();
 });
 

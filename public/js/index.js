@@ -61,7 +61,11 @@ function checkLoginStatus() {
 }
 
 function logout() {
+    try {
+        fetch('/auth/logout', { method: 'POST', credentials: 'include' });
+    } catch (_) {}
     localStorage.removeItem('user');
+    localStorage.removeItem('cart');
     window.location.href = 'index.html';
 }
 
@@ -84,12 +88,30 @@ function showAddProductModal() {
     setupImagePreview('productImage', 'uploadPreview');
     
     setupPriceCalculation();
+    
+    // Thêm event listener cho nút Hủy
+    const cancelBtn = document.getElementById('addCancelBtn');
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', closeAddProductModal);
+    }
 }
 
 function closeAddProductModal() {
     const modal = document.getElementById('addProductModal');
     if (modal) {
         modal.style.display = 'none';
+    }
+    
+    // Reset form
+    const form = document.getElementById('addProductForm');
+    if (form) {
+        form.reset();
+    }
+    
+    // Reset image preview
+    const uploadPreview = document.getElementById('uploadPreview');
+    if (uploadPreview) {
+        uploadPreview.innerHTML = '<div class="upload-placeholder" style="color:#888;font-size:14px;"><span>📷 Chọn ảnh để upload</span></div>';
     }
 }
 
@@ -101,7 +123,7 @@ async function addNewProduct(productData) {
         formData.append('originalPrice', productData.originalPrice);
         formData.append('discountPercent', productData.discountPercent);
         formData.append('currentPrice', productData.currentPrice);
-        formData.append('promo', productData.description || '');
+        formData.append('promo', productData.promo || '');
         
         const imageFile = document.getElementById('productImage').files[0];
         if (imageFile) {
@@ -189,14 +211,13 @@ function showEditProductModal(product) {
         height: 100%;
         background: rgba(0,0,0,0.5);
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: center;
-        padding-top: 60px;
         z-index: 1000;
     `;
     
     modal.innerHTML = `
-        <div style="background:#fff;padding:24px;border-radius:14px;max-width:780px;width:92%;">
+        <div style="background:#fff;padding:24px;border-radius:14px;max-width:560px;width:92%;">
             <h3 style="margin:0 0 16px 0;">✏️ Sửa sản phẩm</h3>
             <form id="editProductForm">
                 <input type="hidden" id="editProductId" value="${product._id}">
@@ -246,28 +267,41 @@ function showEditProductModal(product) {
     
     document.body.appendChild(modal);
     
-    setTimeout(() => {
-        const originalEl = document.getElementById('editOriginalPrice');
-        const discountEl = document.getElementById('editDiscountPercent');
-        const currentEl = document.getElementById('editCurrentPrice');
+    // Thiết lập tính giá hiện tại tự động
+    const originalEl = document.getElementById('editOriginalPrice');
+    const discountEl = document.getElementById('editDiscountPercent');
+    const currentEl = document.getElementById('editCurrentPrice');
+    
+    if (originalEl && discountEl && currentEl) {
+        const recalc = () => {
+            const originalPrice = parseFloat(originalEl.value) || 0;
+            const discountPercent = parseFloat(discountEl.value) || 0;
+            const currentPrice = Math.round(originalPrice - (originalPrice * discountPercent / 100));
+            currentEl.value = currentPrice;
+        };
         
-        if (originalEl && discountEl && currentEl) {
-            const recalc = () => {
-                const op = parseFloat(originalEl.value) || 0;
-                const dp = parseFloat(discountEl.value) || 0;
-                currentEl.value = Math.round(op - (op * dp / 100));
-            };
-            
-            originalEl.addEventListener('input', recalc);
-            discountEl.addEventListener('input', recalc);
-            
-            recalc();
-        }
-    }, 100);
+        // Gắn event listeners cho cả input và change
+        originalEl.addEventListener('input', recalc);
+        originalEl.addEventListener('change', recalc);
+        originalEl.addEventListener('keyup', recalc);
+        
+        discountEl.addEventListener('input', recalc);
+        discountEl.addEventListener('change', recalc);
+        discountEl.addEventListener('keyup', recalc);
+        
+        // Tính giá ban đầu
+        recalc();
+    }
 
     const formEl = modal.querySelector('#editProductForm');
     const cancelBtn = modal.querySelector('#editCancelBtn');
-    if (cancelBtn) cancelBtn.addEventListener('click', () => closeEditProductModal());
+    
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeEditProductModal(modal);
+        });
+    }
 
     if (formEl) {
         formEl.addEventListener('submit', async function(e) {
@@ -279,23 +313,33 @@ function showEditProductModal(product) {
                 return;
             }
             
+            // Lấy giá trị từ form
+            const nameVal = document.getElementById('editProductName').value || product.name;
+            const categoryVal = document.getElementById('editProductCategory').value || product.category;
+            const originalPriceVal = parseFloat(document.getElementById('editOriginalPrice').value) || product.originalPrice;
+            const discountPercentVal = parseFloat(document.getElementById('editDiscountPercent').value) || 0;
+            const currentPriceVal = parseFloat(document.getElementById('editCurrentPrice').value) || product.currentPrice;
+            const promoVal = document.getElementById('editPromo').value || product.promo || '';
+            const imageVal = document.getElementById('editProductImage').value || product.image;
+            
+            // Tạo object cập nhật
             const updatedProduct = {
-                name: document.getElementById('editProductName').value,
-                description: document.getElementById('editProductName').value,
-                category: document.getElementById('editProductCategory').value,
-                originalPrice: parseInt(originalEl.value) || 0,
-                discountPercent: parseInt(discountEl.value) || 0,
-                currentPrice: parseInt(currentEl.value) || 0,
-                promo: document.getElementById('editPromo').value,
-                image: document.getElementById('editProductImage').value
+                name: nameVal,
+                category: categoryVal,
+                originalPrice: originalPriceVal,
+                discountPercent: discountPercentVal,
+                currentPrice: currentPriceVal,
+                promo: promoVal,
+                image: imageVal
             };
             
             try {
                 await updateProductAPI(productId, updatedProduct);
                 showToast('Cập nhật sản phẩm thành công!', 'success');
-                closeEditProductModal();
-                setTimeout(() => { location.reload(); }, 800);
+                closeEditProductModal(modal);
+                renderProducts(); // Refresh danh sách sản phẩm
             } catch (err) {
+                console.error('Lỗi khi cập nhật sản phẩm:', err);
                 showToast(err.message || 'Không thể cập nhật sản phẩm', 'error');
             }
         });
@@ -303,11 +347,9 @@ function showEditProductModal(product) {
 }
 
 // Close modal sửa sản phẩm
-function closeEditProductModal() {
-    const modal = document.querySelector('.modal');
-    if (modal) {
-        modal.remove();
-    }
+function closeEditProductModal(targetModal) {
+    const modal = targetModal || document.querySelector('.modal');
+    if (modal && modal.parentNode) modal.parentNode.removeChild(modal);
 }
 
 // Cập nhật sản phẩm
@@ -428,12 +470,7 @@ class ProductGrid {
         const displayProducts = this.products.slice(0, this.maxItems);
         const user = JSON.parse(localStorage.getItem('user'));
         const isAdmin = user && user.role === 'admin';
-        
-        console.log('Products for grid:', displayProducts);
-        displayProducts.forEach(product => {
-            console.log('Product ID:', product._id, 'Product:', product);
-        });
-        
+                
         this.grid.innerHTML = displayProducts.map(product => `
             <div class="product-slide">
                 <div class="product-card">
@@ -710,18 +747,26 @@ async function createProductAPI(productData) {
 
 async function updateProductAPI(productId, productData) {
     try {
+        const formData = new FormData();
+        
+        // Thêm các trường dữ liệu vào FormData
+        Object.keys(productData).forEach(key => {
+            if (productData[key] !== undefined && productData[key] !== null) {
+                formData.append(key, productData[key]);
+            }
+        });
+        
         const response = await fetch(`/products/${productId}`, {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
             credentials: 'include',
-            body: JSON.stringify(productData)
+            body: formData
         });
+        
         if (!response.ok) {
             const errorData = await response.json();
             throw new Error(errorData.message || 'Lỗi khi cập nhật sản phẩm');
         }
+        
         const result = await response.json();
         return result.product || result.data;
     } catch (error) {

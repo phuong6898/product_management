@@ -9,9 +9,7 @@
 - Xác thực và bảo mật với Session + Passport
 - Quên mật khẩu qua email (OTP + Redis)
 - Giao diện responsive với slider và modal
-- Quản lý giỏ hàng (client-side)
 - Phân loại sản phẩm theo danh mục
-
 ---
 
 ## 🚀 Công nghệ sử dụng
@@ -25,7 +23,6 @@
 - **Email Service**: Nodemailer
 - **Testing**: Jest + Supertest
 - **Dev tools**: Nodemon, Morgan, dotenv
-
 ---
 
 ## ✨ Features chính
@@ -44,7 +41,7 @@
 
 ### 1. Clone dự án
 ```bash
-git clone https://github.com/<your-username>/product_management.git
+git clone https://github.com/phuong6898/product_management
 cd product_management
 ```
 
@@ -291,5 +288,4 @@ product_management/
 - Passport.js team cho authentication
 - Cloudinary team cho image service
 - Redis team cho caching solution
-# product_management
 # product_management

@@ -1,5 +1,5 @@
 const Product = require('../models/product');
-const { upload } = require('../services/cloundinary');
+const { upload } = require('../config/cloudinary');
 
 exports.list = async (req, res, next) => {
   try {
@@ -21,7 +21,6 @@ exports.create = async (req, res, next) => {
     const data = req.body;
     data.createdBy = req.user ? req.user._id : null;
 
-    // handle images (multer sets req.files)
     if (req.files && req.files.length) {
       data.images = [];
       for (const f of req.files) {
@@ -39,10 +38,13 @@ exports.update = async (req, res, next) => {
   try {
     const p = await Product.findById(req.params.id);
     if (!p || p.isDelete) return res.status(404).json({ message: 'Not found' });
-    const allowed = ['name','description','price','quantity'];
-    allowed.forEach(k => { if (req.body[k] !== undefined) p[k] = req.body[k]; });
+    
+    // Cho phép cập nhật các trường mới
+    const allowed = ['name', 'description', 'price', 'quantity', 'originalPrice', 'discountPercent', 'currentPrice', 'category', 'promo', 'image'];
+    allowed.forEach(k => { 
+      if (req.body[k] !== undefined) p[k] = req.body[k]; 
+    });
 
-    // (Optional) handle additional uploaded images
     if (req.files && req.files.length) {
       for (const f of req.files) {
         const r = await upload(f.path, 'products');
